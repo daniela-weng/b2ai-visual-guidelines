@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bridge2AI visual guidelines: colors, fonts and PowerPoint templates for event and blog images.">
+<title>Bridge2AI Visual Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+  :root {
+    --grad-term: linear-gradient(100deg, #3747c2 0%, #7a82d6 45%, #6a9bd6 100%);
+    --grad-soft: linear-gradient(135deg, #dce6fb 0%, #f3eaf6 55%, #d4d9f5 100%);
+    --radius: 22px;
+    --edge: 1px solid rgba(20,28,105,.12);
+    --shadow: 0 1px 2px rgba(20,28,105,.06), 0 12px 32px -12px rgba(20,28,105,.18);
+    --shadow-lg: 0 2px 4px rgba(20,28,105,.06), 0 28px 60px -20px rgba(20,28,105,.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; background: var(--b2ai-paper); color: var(--b2ai-slate); font: 17px/1.65 var(--font-sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--b2ai-blue-dark); }
+  :focus-visible { outline: 3px solid #1559ed; outline-offset: 3px; border-radius: 6px; }
+  .hero :focus-visible, footer :focus-visible { outline-color: #ffffff; }
+  .skip { position: absolute; left: 12px; top: -60px; background: #fff; color: var(--tpl-navy); padding: 10px 18px; border-radius: 10px; font-weight: 700; z-index: 30; }
+  .skip:focus { top: 12px; }
+  .shell { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Hero ───────────────────────────────────────────── */
+  .hero { position: relative; overflow: hidden; background: #0a0a6e url("assets/hero-bg.webp") center 40% / cover no-repeat; color: var(--tpl-snow); padding: 64px 0 88px; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,10,90,.78) 0%, rgba(10,10,90,.35) 55%, rgba(10,10,90,0) 100%); }
+  .orb { position: absolute; border-radius: 50%; z-index: -1; animation: float 14s ease-in-out infinite; }
+  .orb.a { width: 520px; height: 520px; top: -240px; right: 12%; background: radial-gradient(circle at 30% 70%, #2437b8 0%, #5f77cf 45%, #86a8de 100%); }
+  .orb.b { width: 640px; height: 640px; bottom: -380px; right: -120px; background: radial-gradient(circle at 25% 75%, #2859c4 0%, #6f95d6 45%, #8aa0e4 100%); opacity: .95; animation-delay: -5s; }
+  .orb.c { width: 260px; height: 260px; bottom: 40px; left: -90px; background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,0) 70%); animation-delay: -9s; }
+  @keyframes float { 50% { transform: translateY(-18px) scale(1.02); } }
+  .dots { position: absolute; left: max(24px, calc((100vw - 1120px) / 2 + 24px)); bottom: 36px; display: grid; grid-template-columns: repeat(5, 11px); gap: 14px; opacity: .9; }
+  .dots i { width: 8px; height: 10px; border-radius: 50% 40% 50% 45%; background: #cfeeff; }
+  .dots i:nth-child(3n) { width: 11px; height: 11px; } .dots i:nth-child(4n) { transform: rotate(35deg); }
+  .kicker { font-family: var(--font-serif); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 18px; margin: 0 0 12px; opacity: .92; }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.02; font-weight: 700; letter-spacing: -.02em; margin: 0 0 16px; }
+  .hero p.sub { font-size: 21px; line-height: 1.5; margin: 0 0 28px; color: #e8edfb; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; cursor: pointer; border: 0; font-family: inherit; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn.light { background: #fff; color: var(--tpl-navy); box-shadow: 0 10px 30px -10px rgba(0,0,0,.35); }
+  .btn.ghost { background: rgba(255,255,255,.14); color: #fff; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.35); }
+  .btn.solid { background: var(--tpl-navy); color: #fff; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.solid:hover { background: #1f2a8c; box-shadow: 0 12px 28px -10px rgba(20,28,105,.6); }
+
+  /* ── Nav ────────────────────────────────────────────── */
+  nav { position: sticky; top: 14px; z-index: 10; margin-top: -30px; display: flex; justify-content: center; pointer-events: none; }
+  nav .pill { pointer-events: auto; display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.82); backdrop-filter: blur(14px) saturate(1.4); box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,.7); }
+  nav a { text-decoration: none; color: var(--b2ai-ink); font-weight: 600; font-size: 16px; padding: 12px 20px; border-radius: 999px; transition: background .2s, color .2s; }
+  nav a:hover { background: var(--b2ai-cloud); }
+  nav a.on { background: var(--tpl-navy); color: #fff; }
+
+  /* ── Sections ───────────────────────────────────────── */
+  section { padding: 96px 0 24px; }
+  h2 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -.015em; color: var(--tpl-navy); margin: 0 0 12px; font-weight: 700; }
+  h3 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #556176; margin: 44px 0 16px; font-weight: 600; }
+  .lede { font-size: 19px; margin: 0 0 8px; }
+
+  /* ── Swatches ───────────────────────────────────────── */
+  .ribbon { height: 14px; border-radius: 99px; margin: 28px 0 22px; background: linear-gradient(90deg, #141c69, #3747c2, #6a9bd6, #dce2fb, #f6f9fb); box-shadow: inset 0 0 0 1px rgba(20,28,105,.08); }
+  .swatches { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); }
+  .sw { all: unset; box-sizing: border-box; border: var(--edge); cursor: pointer; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); overflow: hidden; display: block; transition: transform .25s, box-shadow .25s; }
+  .sw:hover, .sw:focus-visible { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .sw:focus-visible { outline: 3px solid var(--b2ai-blue); outline-offset: 3px; }
+  .sw .chip { display: flex; height: 128px; padding: 14px 16px; justify-content: space-between; align-items: flex-end; font-size: 40px; font-weight: 700; line-height: 1; }
+  .sw .chip small { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+  .sw .meta { display: block; padding: 14px 16px 18px; font-size: 15px; line-height: 1.45; }
+  .sw .name { font-weight: 700; color: var(--b2ai-ink); font-size: 17px; display: block; }
+  .sw .hex { font-variant-numeric: tabular-nums; letter-spacing: .02em; display: block; }
+  .sw .use { color: #556176; display: block; margin-top: 2px; }
+
+  /* ── Fonts ──────────────────────────────────────────── */
+  .fonts { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .font { border-radius: var(--radius); padding: 34px 32px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .font.sans { background: var(--grad-soft); }
+  .font.serif { background: var(--tpl-navy); color: var(--tpl-snow); }
+  .font .aa { font-size: 120px; line-height: 1; font-weight: 700; margin: 0 0 6px; }
+  .font.sans .aa { font-family: var(--font-sans); color: var(--tpl-navy); }
+  .font.serif .aa { font-family: var(--font-serif); }
+  .font h3 { margin: 0; font-size: 26px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+  .font.sans h3 { font-family: var(--font-sans); color: var(--tpl-navy); }
+  .font.serif h3 { font-family: var(--font-serif); color: var(--tpl-snow); }
+  .font .role { margin: 4px 0 16px; font-size: 17px; }
+  .font .abc { font-size: 18px; letter-spacing: .03em; opacity: .9; word-break: break-all; margin: 0 0 22px; font-weight: 700; }
+  .font.sans .abc { font-family: var(--font-sans); } .font.serif .abc { font-family: var(--font-serif); }
+
+  .scale { margin-top: 22px; border: var(--edge); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+  .scale .row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 16px; padding: 16px 26px; align-items: center; border-top: 1px solid var(--b2ai-mist); font-size: 16px; }
+  .scale .row:first-child { border-top: 0; background: var(--b2ai-cloud); font-size: 13.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: #4a566b; padding-block: 12px; }
+  .scale .el { font-weight: 700; color: var(--tpl-navy); }
+  .scale .tag { font-size: 13.5px; color: #556176; font-weight: 400; display: block; }
+  .tip { font-size: 15px; color: #556176; margin: 14px 0 0; }
+  @media (max-width: 720px) { .scale .row { grid-template-columns: 1fr 1fr; } }
+
+  /* ── Templates ──────────────────────────────────────── */
+  .tpls { display: grid; gap: 34px; margin-top: 34px; }
+  .tpl { display: grid; border: var(--edge); gap: 34px; grid-template-columns: 1.35fr 1fr; align-items: center; background: #fff; border-radius: 28px; padding: 22px; box-shadow: var(--shadow); transition: box-shadow .3s; }
+  .tpl:hover { box-shadow: var(--shadow-lg); }
+  .tpl:nth-child(even) { grid-template-columns: 1fr 1.35fr; } .tpl:nth-child(even) .shot { order: 2; }
+  .shot { border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(20,28,105,.45); transition: transform .5s cubic-bezier(.2,.8,.2,1); background: var(--b2ai-cloud); }
+  .tpl:hover .shot { transform: scale(1.02) rotate(-.4deg); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .info { padding: 8px 14px 8px 8px; }
+  .num { font-family: var(--font-serif); font-weight: 700; font-size: 16px; letter-spacing: .14em; color: var(--b2ai-blue-dark); }
+  .info h3 { margin: 4px 0 10px; text-transform: none; letter-spacing: -.01em; font-size: 28px; line-height: 1.12; color: var(--tpl-navy); font-weight: 700; }
+  .size { display: inline-block; background: var(--grad-soft); color: var(--tpl-navy); font-weight: 700; font-size: 15px; padding: 4px 12px; border-radius: 99px; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; align-items: center; }
+  .chips b { font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; color: #556176; font-weight: 600; width: 72px; }
+  .chip2 { font-size: 15px; padding: 3px 12px; border-radius: 99px; background: #eef2fd; color: var(--tpl-navy); font-weight: 600; }
+  .chip2.keep { background: #f1f3f6; color: #4c586b; }
+  .info .btn { margin-top: 22px; }
+  .tones { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 14px 0 0; padding: 0; font-size: 15px; color: var(--b2ai-ink); }
+  .tones li { display: flex; align-items: center; gap: 8px; }
+  .tones i { width: 34px; height: 24px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(20,28,105,.2); }
+  @media (max-width: 860px) { .tpl, .tpl:nth-child(even) { grid-template-columns: 1fr; } .tpl:nth-child(even) .shot { order: 0; } }
+
+  /* ── Rules ──────────────────────────────────────────── */
+  .rules { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .rule { border-radius: var(--radius); border: var(--edge); padding: 28px 30px; box-shadow: var(--shadow); background: #fff; }
+  .rule h3 { margin: 0 0 14px; font-size: 22px; color: var(--tpl-navy); display: flex; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; }
+  .rule .ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+  .rule.do .ic { background: #1f7a47; } .rule.dont .ic { background: #c8453a; }
+  .rule .ic svg { width: 17px; height: 17px; }
+  .rule ul { list-style: none; margin: 0; padding: 0; }
+  .rule li { padding: 11px 0; border-top: 1px solid var(--b2ai-mist); display: flex; gap: 12px; }
+  .rule li:first-child { border-top: 0; }
+  .rule li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 10px; }
+  .rule.do li::before { background: #1f7a47; } .rule.dont li::before { background: #c8453a; }
+
+  footer { margin-top: 110px; background: var(--tpl-navy); color: #d5dbf6; padding: 48px 0; font-size: 16px; }
+  footer .shell { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+  footer a { color: #fff; } footer b { font-family: var(--font-serif); letter-spacing: .12em; text-transform: uppercase; color: #fff; font-size: 17px; }
+
+  /* ── Motion ─────────────────────────────────────────── */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 30px); background: var(--tpl-navy); color: #fff; padding: 10px 20px; border-radius: 99px; font-weight: 600; font-size: 15px; opacity: 0; pointer-events: none; transition: .3s; box-shadow: var(--shadow-lg); z-index: 20; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="shell">
+    <p class="kicker">Bridge2AI</p>
+    <h1>Visual Guidelines</h1>
+    <p class="sub">Colors, fonts and PowerPoint templates for Bridge2AI event and blog images.</p>
+    <div class="cta">
+      <a class="btn light" href="#templates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Get the templates</a>
+      <a class="btn ghost" href="#colors">See the palette</a>
+      <a class="btn ghost" href="assets/bridge2ai-hero-background.jpg" download aria-label="Download the hero background image, JPG, 2000 by 1249 pixels"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Download background image</a>
+    </div>
+  </div>
+</header>
+
+<nav><div class="pill">
+  <a href="#colors">Colors</a><a href="#fonts">Fonts</a><a href="#templates">Templates</a><a href="#rules">Rules</a>
+</div></nav>
+
+<main class="shell" id="main">
+
+<section id="colors">
+  <h2>Colors</h2>
+  <p class="lede">Two sets: the palette used on the event and blog images, and the palette from the live bridge2ai.org stylesheet. Click any swatch to copy its hex.</p>
+
+  <h3>Event and blog images</h3>
+  <div class="ribbon reveal"></div>
+  <div class="swatches">
+    <button class="sw reveal" data-hex="#141C69" aria-label="Copy Navy #141C69"><span class="chip" style="background:#141c69;color:#f6f9fb">Aa</span><span class="meta"><span class="name">Navy</span><span class="hex">#141C69 · RGB 20, 28, 105</span><span class="use">Text on blog covers</span></span></button>
+    <button class="sw reveal" data-hex="#DCE2FB" aria-label="Copy Lavender #DCE2FB"><span class="chip" style="background:#dce2fb;color:#141c69">Aa</span><span class="meta"><span class="name">Lavender</span><span class="hex">#DCE2FB · RGB 220, 226, 251</span><span class="use">Blog cover base</span></span></button>
+    <button class="sw reveal" data-hex="#3747C2" aria-label="Copy Indigo #3747C2"><span class="chip" style="background:#3747c2;color:#f6f9fb">Aa</span><span class="meta"><span class="name">Indigo</span><span class="hex">#3747C2 · RGB 55, 71, 194</span><span class="use">Term of the Month base</span></span></button>
+    <button class="sw reveal" data-hex="#F6F9FB" aria-label="Copy Snow #F6F9FB"><span class="chip" style="background:#f6f9fb;color:#141c69;box-shadow:inset 0 -1px 0 #e1e8ed">Aa</span><span class="meta"><span class="name">Snow</span><span class="hex">#F6F9FB · RGB 246, 249, 251</span><span class="use">Text on Term of the Month</span></span></button>
+  </div>
+
+  <h3>Website</h3>
+  <div class="swatches">
+    <button class="sw reveal" data-hex="#2872FA" aria-label="Copy Blue #2872FA"><span class="chip" style="background:#2872fa;color:#fff">Aa</span><span class="meta"><span class="name">Blue</span><span class="hex">#2872FA · RGB 40, 114, 250</span><span class="use">Links, buttons</span></span></button>
+    <button class="sw reveal" data-hex="#1559ED" aria-label="Copy Blue dark #1559ED"><span class="chip" style="background:#1559ed;color:#fff">Aa</span><span class="meta"><span class="name">Blue dark</span><span class="hex">#1559ED · RGB 21, 89, 237</span><span class="use">Hover, blue text</span></span></button>
+    <button class="sw reveal" data-hex="#192A3D" aria-label="Copy Ink #192A3D"><span class="chip" style="background:#192a3d;color:#fff">Aa</span><span class="meta"><span class="name">Ink</span><span class="hex">#192A3D · RGB 25, 42, 61</span><span class="use">Headings</span></span></button>
+    <button class="sw reveal" data-hex="#3A4F66" aria-label="Copy Slate #3A4F66"><span class="chip" style="background:#3a4f66;color:#fff">Aa</span><span class="meta"><span class="name">Slate</span><span class="hex">#3A4F66 · RGB 58, 79, 102</span><span class="use">Body text</span></span></button>
+    <button class="sw reveal" data-hex="#E1E8ED" aria-label="Copy Mist #E1E8ED"><span class="chip" style="background:#e1e8ed;color:#192a3d">Aa</span><span class="meta"><span class="name">Mist</span><span class="hex">#E1E8ED · RGB 225, 232, 237</span><span class="use">Borders</span></span></button>
+    <button class="sw reveal" data-hex="#F2F5F7" aria-label="Copy Cloud #F2F5F7"><span class="chip" style="background:#f2f5f7;color:#192a3d;box-shadow:inset 0 -1px 0 #e1e8ed">Aa</span><span class="meta"><span class="name">Cloud</span><span class="hex">#F2F5F7 · RGB 242, 245, 247</span><span class="use">Section backgrounds</span></span></button>
+  </div>
+</section>
+
+<section id="fonts">
+  <h2>Fonts</h2>
+  <p class="lede">Two fonts, both free on Google Fonts. The PowerPoint templates need both installed.</p>
+  <div class="fonts" style="margin-top:30px">
+    <div class="font sans reveal">
+      <p class="aa">Aa</p>
+      <h3>Source Sans 3</h3>
+      <p class="role">Titles and talk names. Bold. The website body font (loads as Source Sans Pro).</p>
+      <p class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+      <a class="btn solid" href="https://fonts.google.com/specimen/Source+Sans+3" target="_blank" rel="noopener" aria-label="Get Source Sans 3 from Google Fonts (opens in a new tab)">Get the font</a>
+    </div>
+    <div class="font serif reveal">
+      <p class="aa">Aa</p>
+      <h3>EB Garamond</h3>
+      <p class="role">Labels, names and affiliations. Bold. The event name is set in capitals.</p>
+      <p class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+      <a class="btn light" href="https://fonts.google.com/specimen/EB+Garamond" target="_blank" rel="noopener" aria-label="Get EB Garamond from Google Fonts (opens in a new tab)">Get the font</a>
+    </div>
+  </div>
+
+  <h3>Sizes in the templates</h3>
+  <div class="scale reveal">
+    <div class="row"><span>Element</span><span>Font</span><span>16:9 cover</span><span>Banner</span></div>
+    <div class="row"><span class="el">Talk title</span><span>Source Sans Bold</span><span>95 px</span><span>36 px</span></div>
+    <div class="row"><span class="el">Speaker name</span><span>EB Garamond Bold</span><span>80 px</span><span>32 px</span></div>
+    <div class="row"><span class="el">Affiliation</span><span>EB Garamond Bold</span><span>60 px</span><span>32 px</span></div>
+    <div class="row"><span class="el">Event name <span class="tag">uppercase</span></span><span>EB Garamond Bold</span><span>60 px</span><span>not used</span></div>
+    <div class="row"><span class="el">PR banner: headline</span><span>Source Sans Bold</span><span>not used</span><span>36 px</span></div>
+    <div class="row"><span class="el">Term of the Month: term</span><span>Source Sans Bold</span><span>not used</span><span>54 px</span></div>
+    <div class="row"><span class="el">Term of the Month: label, date</span><span>EB Garamond Bold</span><span>not used</span><span>24 px</span></div>
+  </div>
+  <p class="tip">Sizes are image pixels. In the PowerPoint files they are scaled to points, so the numbers differ but the look is the same.</p>
+</section>
+
+<section id="templates">
+  <h2>Templates</h2>
+  <p class="lede">Four PowerPoint templates. The backgrounds are editable shapes, so the tone can be changed in PowerPoint.</p>
+  <div class="tpls">
+
+    <article class="tpl reveal">
+      <div class="shot"><img src="templates/previews/term-of-the-month.png" alt="Term of the Month banner" loading="lazy"></div>
+      <div class="info">
+        <span class="num">01</span>
+        <h3>Term of the Month</h3>
+        <span class="size">1200 × 400</span>
+        <div class="chips"><b>Change</b><span class="chip2">Term</span><span class="chip2">Month</span></div>
+        <div class="chips"><b>Keep</b><span class="chip2 keep">Background</span><span class="chip2 keep">Label</span></div>
+        <a class="btn solid" href="templates/pptx/B2AI-Term-of-the-Month.pptx" download aria-label="Download Term of the Month PowerPoint template"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download PowerPoint</a>
+      </div>
+    </article>
+
+    <article class="tpl reveal">
+      <div class="shot"><img src="templates/previews/elsi-blog-cover-16x9.png" alt="ELSI blog cover, 16 by 9" loading="lazy"></div>
+      <div class="info">
+        <span class="num">02</span>
+        <h3>ELSI blog cover, 16:9</h3>
+        <span class="size">2560 × 1440</span>
+        <div class="chips"><b>Change</b><span class="chip2">Talk title</span><span class="chip2">Speaker</span><span class="chip2">Affiliation</span><span class="chip2">Event name</span><span class="chip2">Photo</span></div>
+        <div class="chips"><b>Keep</b><span class="chip2 keep">Background</span></div>
+        <a class="btn solid" href="templates/pptx/B2AI-ELSI-Blog-Cover-16x9.pptx" download aria-label="Download ELSI blog cover 16:9 PowerPoint template"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download PowerPoint</a>
+      </div>
+    </article>
+
+    <article class="tpl reveal">
+      <div class="shot"><img src="templates/previews/elsi-blog-cover-3x1.png" alt="ELSI blog cover, banner" loading="lazy"></div>
+      <div class="info">
+        <span class="num">03</span>
+        <h3>ELSI blog cover, banner</h3>
+        <span class="size">1200 × 400</span>
+        <div class="chips"><b>Change</b><span class="chip2">Talk title</span><span class="chip2">Speaker</span><span class="chip2">Photo</span></div>
+        <div class="chips"><b>Keep</b><span class="chip2 keep">Background</span><span class="chip2 keep">Two-line title</span></div>
+        <a class="btn solid" href="templates/pptx/B2AI-ELSI-Blog-Cover-Banner.pptx" download aria-label="Download ELSI blog cover banner PowerPoint template"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download PowerPoint</a>
+      </div>
+    </article>
+
+    <article class="tpl reveal">
+      <div class="shot"><img src="templates/previews/pr-banner.png" alt="PR banner" loading="lazy"></div>
+      <div class="info">
+        <span class="num">04</span>
+        <h3>PR banner</h3>
+        <span class="size">1200 × 400</span>
+        <div class="chips"><b>Change</b><span class="chip2">Headline</span><span class="chip2">Tone</span><span class="chip2">Photo (optional)</span></div>
+        <div class="chips"><b>Keep</b><span class="chip2 keep">Circles</span><span class="chip2 keep">Navy text</span></div>
+        <ul class="tones" aria-label="Background tones"><li><i style="background:linear-gradient(90deg,#B1B9F5,#C3C1ED)"></i>Periwinkle</li><li><i style="background:linear-gradient(90deg,#C6E5FE,#BED6EE)"></i>Sky</li><li><i style="background:linear-gradient(90deg,#D8B5F6,#E6D3F9)"></i>Violet</li><li><i style="background:linear-gradient(90deg,#AED2FE,#9FCBFF)"></i>Blue</li><li><i style="background:linear-gradient(90deg,#C1EAFE,#A9D8FF)"></i>Cyan</li><li><i style="background:linear-gradient(90deg,#BEEEF2,#A9CEE8)"></i>Mint</li></ul>
+        <a class="btn solid" href="templates/pptx/B2AI-PR-Banner.pptx" download aria-label="Download PR banner PowerPoint template"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download PowerPoint</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Rules</h2>
+  <div class="rules" style="margin-top:30px">
+    <div class="rule do reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Do</h3>
+      <ul>
+        <li>Use a cut-out speaker photo (transparent PNG), facing slightly toward the text.</li>
+        <li>Keep titles to three lines on the 16:9 cover and two on the banner.</li>
+        <li>Keep the event name in ALL CAPS.</li>
+        <li>Pick a background tone from the PR banner set and keep the text navy.</li>
+        <li>Export as PNG, not a screenshot.</li>
+      </ul>
+    </div>
+    <div class="rule dont reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Don't</h3>
+      <ul>
+        <li>Save over the template file. Use Save As with a new name.</li>
+        <li>Swap in other fonts or change the text colors.</li>
+        <li>Stretch or crop the speaker photo to fit.</li>
+        <li>Put light text on the lavender covers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="shell">
+  <div><b>Bridge2AI</b><br>Funded by the NIH Common Fund, grant 5U54HG012510.</div>
+  <div>Website colors and fonts from <a href="https://bridge2ai.org/">bridge2ai.org</a>.</div>
+</div></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  document.documentElement.classList.add('js');
+  // Scroll reveal
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+  // Active nav link
+  const links = [...document.querySelectorAll('nav a')];
+  const so = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section').forEach(s => so.observe(s));
+
+  // Click a swatch to copy its hex
+  const toast = document.getElementById('toast'); let t;
+  document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', async () => {
+    const hex = b.dataset.hex;
+    try { await navigator.clipboard.writeText(hex); toast.textContent = 'Copied ' + hex; }
+    catch (e) { toast.textContent = hex; }
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Bridge2AI design tokens.
+   Website values come from the live stylesheet on bridge2ai.org (Blocksy theme palette).
+   Template values come from the event / blog image designs. */
+:root {
+  /* Website palette */
+  --b2ai-blue:        #2872fa; /* links, buttons, accents */
+  --b2ai-blue-dark:   #1559ed; /* hover, text on light */
+  --b2ai-slate:       #3a4f66; /* body text */
+  --b2ai-ink:         #192a3d; /* headings */
+  --b2ai-mist:        #e1e8ed; /* borders, dividers */
+  --b2ai-cloud:       #f2f5f7; /* section backgrounds */
+  --b2ai-paper:       #fafbfc;
+  --b2ai-white:       #ffffff;
+
+  /* Event / blog image palette (PowerPoint templates) */
+  --tpl-navy:         #141c69; /* all text on light blog covers */
+  --tpl-lavender:     #dce2fb; /* blog cover base fill */
+  --tpl-indigo:       #3747c2; /* Term of the Month base fill */
+  --tpl-snow:         #f6f9fb; /* text on Term of the Month */
+
+  /* Type */
+  --font-sans:  'Source Sans 3', 'Source Sans Pro', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
