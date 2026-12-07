@@ -64,6 +64,17 @@
   h3 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #556176; margin: 44px 0 16px; font-weight: 600; }
   .lede { font-size: 19px; margin: 0 0 8px; }
 
+  /* ── Logos ──────────────────────────────────────────── */
+  .logos { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 30px; }
+  .logo-card { border: var(--edge); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+  .logo-stage { display: grid; place-items: center; height: 240px; padding: 32px; }
+  .logo-stage img { max-width: 320px; width: 70%; height: auto; }
+  .logo-stage.light { background: #fff; background-image: linear-gradient(#fff,#fff); }
+  .logo-stage.dark { background: var(--tpl-navy); }
+  .logo-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border-top: 1px solid var(--b2ai-mist); flex-wrap: wrap; }
+  .logo-meta h3 { margin: 0 0 2px; font-size: 22px; text-transform: none; letter-spacing: 0; color: var(--tpl-navy); }
+  .logo-meta p { margin: 0; }
+
   /* ── Swatches ───────────────────────────────────────── */
   .ribbon { height: 14px; border-radius: 99px; margin: 28px 0 22px; background: linear-gradient(90deg, #141c69, #3747c2, #6a9bd6, #dce2fb, #f6f9fb); box-shadow: inset 0 0 0 1px rgba(20,28,105,.08); }
   .swatches { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); }
@@ -164,10 +175,27 @@
 </header>
 
 <nav><div class="pill">
-  <a href="#colors">Colors</a><a href="#fonts">Fonts</a><a href="#templates">Templates</a><a href="#rules">Rules</a>
+  <a href="#logos">Logos</a><a href="#colors">Colors</a><a href="#fonts">Fonts</a><a href="#templates">Templates</a><a href="#rules">Rules</a>
 </div></nav>
 
 <main class="shell" id="main">
+
+<section id="logos">
+  <h2>Logos</h2>
+  <p class="lede">Use the color logo on light backgrounds and the white logo on dark ones.</p>
+  <div class="logos">
+    <div class="logo-card reveal">
+      <div class="logo-stage light"><img src="assets/logos/bridge2ai-logo-color.png" alt="Bridge2AI logo, color" width="325" height="150"></div>
+      <div class="logo-meta"><div><h3>Color</h3><p>For white and light backgrounds. PNG, 325 × 150.</p></div>
+      <a class="btn solid" href="assets/logos/bridge2ai-logo-color.png" download aria-label="Download the color Bridge2AI logo, PNG"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download</a></div>
+    </div>
+    <div class="logo-card reveal">
+      <div class="logo-stage dark"><img src="assets/logos/bridge2ai-logo-white.png" alt="Bridge2AI logo, white" width="1200" height="500"></div>
+      <div class="logo-meta"><div><h3>White</h3><p>For navy, dark and image backgrounds. PNG, 1200 × 500.</p></div>
+      <a class="btn solid" href="assets/logos/bridge2ai-logo-white.png" download aria-label="Download the white Bridge2AI logo, PNG"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download</a></div>
+    </div>
+  </div>
+</section>
 
 <section id="colors">
   <h2>Colors</h2>
@@ -293,6 +321,7 @@
         <li>Use a cut-out speaker photo (transparent PNG), facing slightly toward the text.</li>
         <li>Keep titles to three lines on the 16:9 cover and two on the banner.</li>
         <li>Keep the event name in ALL CAPS.</li>
+        <li>Leave clear space around the logo and keep it in proportion.</li>
         <li>Pick a background tone from the PR banner set and keep the text navy.</li>
         <li>Export as PNG, not a screenshot.</li>
       </ul>
@@ -303,6 +332,7 @@
         <li>Save over the template file. Use Save As with a new name.</li>
         <li>Swap in other fonts or change the text colors.</li>
         <li>Stretch or crop the speaker photo to fit.</li>
+        <li>Recolor, stretch or add effects to the logo.</li>
         <li>Put light text on the lavender covers.</li>
       </ul>
     </div>

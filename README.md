@@ -14,7 +14,7 @@ Open `index.html` in a browser to read the guidelines.
 | `tokens/` | Colors and fonts as CSS variables and JSON |
 | `assets/template-backgrounds/` | The speaker-photo placeholder used by the templates |
 | `assets/bridge2ai-hero-background.jpg` | The hero background image (2000 × 1249), downloadable from the page |
-| `assets/logos/` | Put logo files here (empty for now) |
+| `assets/logos/` | Bridge2AI logo, color and white PNGs |
 | `build/` | Scripts that regenerate the PowerPoint files (see below) |
 
 ## Templates
@@ -38,9 +38,9 @@ python3 build/build_pptx.py
 
 ## Still to do
 
-- Add the Bridge2AI logo files to `assets/logos/`.
+- Replace the color logo (325 × 150) with a larger file when one is available.
 - Open each template in PowerPoint and compare it with the preview images in `templates/previews/`. Layout was only checked in a browser preview, not in PowerPoint itself.
-- Publish with GitHub Pages so the page has a link.
+- Live page: https://daniela-weng.github.io/b2ai-visual-guidelines/
 
 ## Keeping it current
 
